@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medizinisches Abkürzungsverzeichnis</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>Medizinisches Abkürzungsverzeichnis</h1>
+      <p class="subtitle">Suche nach vollständigen Abkürzungen, Teilbegriffen oder Langformen.</p>
+    </header>
+
+    <section class="search-card" aria-label="Suche">
+      <label for="search-input" class="search-label">Abkürzung oder Begriff eingeben</label>
+      <div class="search-row">
+        <input
+          id="search-input"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="z. B. SpO2, aVR, B-KTW, Kammerflimmern …"
+          aria-controls="results-list"
+        >
+        <button id="clear-btn" type="button" class="ghost-btn" hidden>Leeren</button>
+      </div>
+      <p id="status-line" class="status-line" aria-live="polite">Daten werden geladen …</p>
+      <ul id="results-list" class="results-list" role="listbox" aria-label="Suchtreffer"></ul>
+    </section>
+
+    <section id="detail-card" class="detail-card" aria-live="polite" hidden>
+      <div class="detail-top">
+        <span class="detail-badge">Ausgewählter Eintrag</span>
+        <button id="close-detail-btn" type="button" class="ghost-btn">Schließen</button>
+      </div>
+      <h2 id="detail-abbr" class="detail-abbr"></h2>
+      <p id="detail-full" class="detail-full"></p>
+      <div id="detail-related" class="detail-related" hidden>
+        <h3>Weitere Bedeutungen mit gleicher Schreibweise</h3>
+        <ul id="detail-related-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
